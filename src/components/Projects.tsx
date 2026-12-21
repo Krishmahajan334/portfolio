@@ -50,6 +50,8 @@ export const Projects: React.FC = () => {
     {
       title: "AquaSense: IoT Smart Water Diagnostics System",
       category: "Intelligent Systems",
+      image: "/projects/aquasense.jpg",
+      imageAlt: "AquaSense ESP32 smart water flow sensors, motorized valve, and telemetry dashboard",
       problem: "Water scarcity and inefficient usage in shared environments (hostels, apartments, institutions) lead to tank overflows, unexpected shortages, and excessive wastage due to a total lack of real-time monitoring and consumption awareness.",
       features: [
         "Deploys dedicated flow sensors to independently track and analyze real-time water consumption across multiple usage sections (kitchens, bathrooms, drinking points, utility lines).",

@@ -250,7 +250,7 @@ export const Projects: React.FC = () => {
                     </div>
 
                     {/* Metrics Achievements Box */}
-                    <div className="grid grid-cols-2 gap-4 py-4 my-6 border-y border-white/5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 my-6 border-y border-white/5">
                       <div>
                         <p className="text-[8px] font-heading font-bold text-gray-500 tracking-widest uppercase mb-1">ACHIEVEMENT</p>
                         <p className="text-white text-xs font-semibold leading-tight">{project.achievement}</p>
@@ -283,7 +283,7 @@ export const Projects: React.FC = () => {
                     </div>
 
                     {/* Links Source action */}
-                    <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/5">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 pt-4 border-t border-white/5">
                       {project.github ? (
                         <a
                           href={project.github}

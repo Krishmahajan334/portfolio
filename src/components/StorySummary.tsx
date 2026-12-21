@@ -124,7 +124,7 @@ export const StorySummary: React.FC<StorySummaryProps> = ({ showReadMore = false
               <button
                 onClick={triggerDownload}
                 disabled={downloading}
-                className="relative overflow-hidden flex items-center gap-3 px-6 py-3 rounded-full border border-brand-cyan bg-brand-cyan/5 text-brand-cyan font-semibold hover:bg-brand-cyan hover:text-black hover:shadow-[0_0_20px_rgba(0,245,255,0.4)] transition-all duration-300 font-heading select-none cursor-pointer disabled:opacity-50"
+                className="w-full sm:w-auto justify-center relative overflow-hidden flex items-center gap-3 px-6 py-3 rounded-full border border-brand-cyan bg-brand-cyan/5 text-brand-cyan font-semibold hover:bg-brand-cyan hover:text-black hover:shadow-[0_0_20px_rgba(0,245,255,0.4)] transition-all duration-300 font-heading select-none cursor-pointer disabled:opacity-50"
               >
                 {downloading && (
                   <motion.div
@@ -142,7 +142,7 @@ export const StorySummary: React.FC<StorySummaryProps> = ({ showReadMore = false
               {showReadMore && (
                 <a
                   href="#about"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-white/15 bg-white/5 text-white font-semibold hover:border-brand-green hover:text-brand-green hover:bg-brand-green/10 transition-all duration-300 font-heading"
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-white/15 bg-white/5 text-white font-semibold hover:border-brand-green hover:text-brand-green hover:bg-brand-green/10 transition-all duration-300 font-heading"
                 >
                   <span>READ FULL STORY</span>
                   <ArrowRight className="w-4 h-4" />
@@ -155,3 +155,4 @@ export const StorySummary: React.FC<StorySummaryProps> = ({ showReadMore = false
     </section>
   );
 };
+

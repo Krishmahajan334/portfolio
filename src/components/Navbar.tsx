@@ -115,7 +115,7 @@ export const Navbar: React.FC = () => {
           </a>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {navLinks.map((link) => {
               const linkId = link.href.substring(1);
               const isActive = link.href.startsWith("/")
@@ -125,7 +125,7 @@ export const Navbar: React.FC = () => {
                 <a
                   key={link.name}
                   href={resolveHref(link.href)}
-                  className={`relative px-4 py-2 text-sm font-medium tracking-wide transition-colors ${
+                  className={`relative px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-medium tracking-wide transition-colors whitespace-nowrap ${
                     isActive ? "text-brand-cyan" : "text-gray-400 hover:text-white"
                   }`}
                 >
@@ -133,7 +133,7 @@ export const Navbar: React.FC = () => {
                   {isActive && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-4 right-4 h-0.5 bg-brand-cyan shadow-[0_0_8px_#00F5FF]"
+                      className="absolute bottom-0 left-2.5 right-2.5 xl:left-3.5 xl:right-3.5 h-0.5 bg-brand-cyan shadow-[0_0_8px_#00F5FF]"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -146,7 +146,7 @@ export const Navbar: React.FC = () => {
               onClick={() => {
                 window.dispatchEvent(new CustomEvent("toggle-terminal"));
               }}
-              className="px-4 py-2 text-sm font-medium tracking-wide text-gray-400 hover:text-brand-cyan transition-colors duration-300 flex items-center gap-1 cursor-pointer font-mono"
+              className="px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-medium tracking-wide text-gray-400 hover:text-brand-cyan transition-colors duration-300 flex items-center gap-1 cursor-pointer font-mono whitespace-nowrap"
             >
               <span className="text-brand-cyan font-bold">&gt;_</span>
               <span>Terminal</span>
@@ -154,10 +154,10 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* CTAs / Social Shortcut */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
             <a
               href={resolveHref("#contact-form")}
-              className="px-4 py-2 rounded-full text-xs font-semibold tracking-wider text-brand-cyan border border-brand-cyan/20 hover:border-brand-cyan hover:bg-brand-cyan/10 hover:shadow-[0_0_15px_rgba(0,245,255,0.2)] transition-all duration-300"
+              className="px-4 py-2 rounded-full text-xs font-semibold tracking-wider text-brand-cyan border border-brand-cyan/20 hover:border-brand-cyan hover:bg-brand-cyan/10 hover:shadow-[0_0_15px_rgba(0,245,255,0.2)] transition-all duration-300 whitespace-nowrap"
             >
               HIRE ME
             </a>
@@ -171,8 +171,8 @@ export const Navbar: React.FC = () => {
             </a>
           </div>
 
-          {/* Mobile Menu Toggle & Watermark */}
-          <div className="flex md:hidden items-center gap-3">
+          {/* Mobile/Tablet Menu Toggle & Watermark */}
+          <div className="flex lg:hidden items-center gap-3">
             <a href="/" className="cursor-pointer transition-opacity hover:opacity-100">
               <img
                 src="/assets/watermark_logo_light.png"
@@ -199,7 +199,7 @@ export const Navbar: React.FC = () => {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="absolute top-full left-0 w-full z-30 bg-[#050816]/95 backdrop-blur-xl border-b border-white/10 md:hidden overflow-y-auto shadow-[0_20px_50px_rgba(0,0,0,0.8)] max-h-[calc(100dvh-70px)]"
+              className="absolute top-full left-0 w-full z-30 bg-[#050816]/95 backdrop-blur-xl border-b border-white/10 lg:hidden overflow-y-auto shadow-[0_20px_50px_rgba(0,0,0,0.8)] max-h-[calc(100dvh-70px)]"
             >
               <div className="px-6 py-8 flex flex-col gap-4">
                 {navLinks.map((link) => {

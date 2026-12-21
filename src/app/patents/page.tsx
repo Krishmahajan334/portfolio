@@ -145,24 +145,39 @@ export default function PatentsPage() {
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                   </div>
-                  <div className="relative w-full h-80 sm:h-96 bg-black/40">
+                  <div className="relative hidden sm:block w-full h-80 lg:h-96 bg-black/40">
                     <iframe
                       src="/certificates/CER-482393-001.pdf#view=FitH&toolbar=0&navpanes=0"
                       title="Design Patent Certificate 482393-001"
                       className="w-full h-full border-0"
                     />
                   </div>
+                  <div className="sm:hidden p-6 flex flex-col items-center text-center gap-3 bg-black/40">
+                    <FileText className="w-10 h-10 text-brand-cyan/80" />
+                    <p className="text-xs text-gray-300">
+                      Official Government of India Design Patent Certificate (Design No. 482393-001)
+                    </p>
+                    <a
+                      href="/certificates/CER-482393-001.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-cyan/15 border border-brand-cyan/40 text-brand-cyan text-xs font-heading font-bold uppercase tracking-wider"
+                    >
+                      <span>Tap to View Certificate PDF</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Actions */}
-            <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-white/10">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-6 border-t border-white/10">
               <a
                 href="/certificates/CER-482393-001.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-cyan text-black text-xs font-heading font-bold uppercase tracking-wider hover:bg-brand-cyan/90 transition-all shadow-[0_4px_20px_rgba(0,245,255,0.2)]"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-cyan text-black text-xs font-heading font-bold uppercase tracking-wider hover:bg-brand-cyan/90 transition-all shadow-[0_4px_20px_rgba(0,245,255,0.2)]"
               >
                 <FileText className="w-4 h-4" />
                 <span>View Certificate PDF</span>
@@ -172,7 +187,7 @@ export default function PatentsPage() {
                 href="https://github.com/Krishmahajan334/Tagtrix"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-heading font-bold uppercase tracking-wider text-white hover:border-brand-cyan/50 transition-all"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-heading font-bold uppercase tracking-wider text-white hover:border-brand-cyan/50 transition-all"
               >
                 <span>Tagtrix Repository</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -222,12 +237,12 @@ export default function PatentsPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-white/10">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-6 border-t border-white/10">
               <a
                 href="https://github.com/Krishmahajan334/AquaSense"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-heading font-bold uppercase tracking-wider text-white hover:border-brand-purple/50 transition-all"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-heading font-bold uppercase tracking-wider text-white hover:border-brand-purple/50 transition-all"
               >
                 <span>AquaSense Repository</span>
                 <ArrowUpRight className="w-4 h-4" />

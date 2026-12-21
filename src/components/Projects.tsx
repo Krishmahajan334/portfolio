@@ -93,8 +93,8 @@ export const Projects: React.FC = () => {
     {
       title: "Hand Gesture Vocalizer (HGV)",
       category: "Intelligent Systems",
-      image: "/gallery/niti-aayog/IMG-20230519-WA0047.jpg",
-      imageAlt: "Live demonstration of the Hand Gesture Vocalizer sensor glove",
+      image: "/projects/hgv-showcase.jpg",
+      imageAlt: "Hand Gesture Vocalizer V1.0 to V3.0 showcase at NITI Aayog",
       problem: "Over 63 million individuals in India (including 5 million children) suffer from deafness and muteness. While sign language exists, it is not widely understood, making day-to-day communication with the general public incredibly difficult.",
       features: [
         "Reads gestural movements through flexible flex sensors and an MPU6050 gyroscope/accelerometer to recognize complex hand movements.",

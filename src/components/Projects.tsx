@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Sparkles, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { Sparkles, ShieldCheck, ArrowUpRight, Award } from "lucide-react";
 import { TiltCard } from "./TiltCard";
 
 interface Project {
@@ -14,6 +14,8 @@ interface Project {
   impact: string;
   github: string;
   demo?: string;
+  certificateUrl?: string;
+  certificateLabel?: string;
   badge?: string;
   color: string;
   glowColor: string;
@@ -31,12 +33,32 @@ export const Projects: React.FC = () => {
         "Provides customized features like usage tracking, time-based access parameters, and individual user accountability."
       ],
       tech: ["RFID Telemetry", "Embedded C++", "Microcontrollers", "Relay Actuators", "Usage Tracking"],
-      achievement: "Promotes institutional accountability with customized usage tracking and individual control limits",
+      achievement: "Granted Indian Design Patent (Design No. 482393-001, Serial No. 258943, Class 10-05) for RFID-Controlled Shared Utility Controlling Device",
       impact: "Reduces unauthorized resource access and prevents wasteful electricity and water consumption",
       github: "https://github.com/Krishmahajan334/Tagtrix",
-      badge: "Product Release",
+      certificateUrl: "/certificates/CER-482393-001.pdf",
+      certificateLabel: "Design Patent",
+      badge: "Design Patent Granted",
       color: "hover:border-brand-cyan/30",
       glowColor: "rgba(0, 245, 255, 0.05)",
+    },
+    {
+      title: "A1 Tax Consultant — Client Web Platform",
+      category: "Software",
+      problem: "Local tax, GST, and licensing consultancies often lack a fast, mobile-first digital presence with structured service discovery and direct client lead generation.",
+      features: [
+        "Engineered a responsive multi-page web platform covering GST, ITR, FSSAI, Company Incorporation, and business licensing services.",
+        "Integrated direct WhatsApp consultation CTAs, interactive service inquiry prompts, and streamlined contact/confirmation flows.",
+        "Implemented local SEO optimization with structured JSON-LD (AccountingService) schema, canonical URLs, and XML sitemaps."
+      ],
+      tech: ["HTML5", "CSS3", "JavaScript", "JSON-LD SEO", "Netlify"],
+      achievement: "Delivered end-to-end client production website with structured local SEO and conversion-focused UI",
+      impact: "Streamlines client inquiries and showcases 11+ tax & compliance services online 24/7",
+      github: "https://github.com/Krishmahajan334/a1-tax-consultant",
+      demo: "https://a1taxconsultant.netlify.app/",
+      badge: "Client Work",
+      color: "hover:border-brand-green/30",
+      glowColor: "rgba(29, 205, 159, 0.05)",
     },
     {
       title: "AquaSense: IoT Smart Water Diagnostics System",
@@ -248,7 +270,7 @@ export const Projects: React.FC = () => {
                     </div>
 
                     {/* Links Source action */}
-                    <div className="flex items-center gap-4 pt-4 border-t border-white/5">
+                    <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/5">
                       <a
                         href={project.github}
                         target="_blank"
@@ -261,14 +283,26 @@ export const Projects: React.FC = () => {
                         </svg>
                         <span>Source Code</span>
                       </a>
+
+                      {project.certificateUrl && (
+                        <a
+                          href={project.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 text-xs font-bold text-brand-green hover:text-white transition-colors uppercase tracking-wider font-heading group/cert"
+                        >
+                          <Award className="w-4 h-4 group-hover/cert:scale-110 transition-transform" />
+                          <span>{project.certificateLabel || "Certificate"}</span>
+                        </a>
+                      )}
                       
                       <a
-                        href={project.github}
+                        href={project.demo || project.github}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:text-white transition-colors uppercase tracking-wider font-heading ml-auto group/live"
                       >
-                        <span>Case Study</span>
+                        <span>{project.demo ? "Live Site" : "Case Study"}</span>
                         <ArrowUpRight className="w-4 h-4 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5 transition-transform" />
                       </a>
                     </div>

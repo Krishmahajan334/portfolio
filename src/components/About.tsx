@@ -103,7 +103,7 @@ export const About: React.FC = () => {
       location: "DKTE Society's Institute, Maharashtra",
       title: "Modern CS Architect & Builder",
       subtitle: "B.Tech Computer Science & Engineering",
-      description: "Now pursuing his B.Tech in CSE (maintaining an 8.6 CGPA), Krish is translating his robust physics prototyping roots and research mindset into next-generation intelligent systems, multithreaded automation pipelines, and full-stack software. His trajectory is that of a future tech founder and engineer: designing elegant, scalable, and human-centered digital experiences that solve real-world problems.",
+      description: "Now pursuing his B.Tech in CSE (maintaining an 8.6 CGPA), Krish is translating his robust physics prototyping roots and research mindset into next-generation intelligent systems, multithreaded automation pipelines, and full-stack software. During this period, he also co-invented and received an Indian Design Patent (Design No. 482393-001) for Tagtrix, an RFID-Controlled Shared Utility Controlling Device. His trajectory is that of a future tech founder and engineer: designing elegant, scalable, and human-centered digital experiences that solve real-world problems.",
       icon: <Star className="w-5 h-5" />,
       badge: "Research & Systems Architecture Focus",
       color: "border-brand-purple/20 bg-brand-purple/5 text-brand-purple shadow-[0_0_20px_rgba(127,90,240,0.05)]",

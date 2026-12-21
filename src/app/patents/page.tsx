@@ -209,23 +209,61 @@ export default function PatentsPage() {
             <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-white mb-2">
               AquaSense — IoT Smart Water Diagnostics System
             </h2>
-            <p className="text-sm text-gray-300 font-light mb-6 leading-relaxed">
-              Both <strong className="text-white font-semibold">Design Patent</strong> and <strong className="text-white font-semibold">Utility Patent</strong> applications have been filed for AquaSense and are currently in the working stage alongside active prototype development.
-            </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8">
+              <div className="lg:col-span-7">
+                <p className="text-sm text-gray-300 font-light mb-6 leading-relaxed">
+                  Both <strong className="text-white font-semibold">Design Patent</strong> and <strong className="text-white font-semibold">Utility Patent</strong> applications have been filed for AquaSense and are currently in the working stage alongside active prototype development.
+                </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-xl bg-black/30 border border-white/10 mb-8">
-              <div className="flex items-start gap-3">
-                <Award className="w-4 h-4 text-brand-purple mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-xs font-heading font-bold text-white uppercase tracking-wider mb-1">Design Patent</p>
-                  <p className="text-xs text-gray-400">Applied — Hardware enclosure &amp; multi-sensor node architecture</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-xl bg-black/30 border border-white/10">
+                  <div className="flex items-start gap-3">
+                    <Award className="w-4 h-4 text-brand-purple mt-0.5 shrink-0" />
+                    <div>
+                      <p className="text-xs font-heading font-bold text-white uppercase tracking-wider mb-1">Design Patent</p>
+                      <p className="text-xs text-gray-400">Applied — Hardware enclosure &amp; multi-sensor node architecture</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Layers className="w-4 h-4 text-brand-cyan mt-0.5 shrink-0" />
+                    <div>
+                      <p className="text-xs font-heading font-bold text-white uppercase tracking-wider mb-1">Utility Patent</p>
+                      <p className="text-xs text-gray-400">Applied — In working stage for prototype development &amp; automated valve control</p>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <Layers className="w-4 h-4 text-brand-cyan mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-xs font-heading font-bold text-white uppercase tracking-wider mb-1">Utility Patent</p>
-                  <p className="text-xs text-gray-400">Applied — In working stage for prototype development &amp; automated valve control</p>
+
+              {/* AquaSense Patent Schematic Preview */}
+              <div className="lg:col-span-5">
+                <div className="rounded-xl overflow-hidden border border-brand-purple/25 bg-[#03050e] shadow-xl">
+                  <div className="px-3.5 py-2 border-b border-white/10 bg-white/5 flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-gray-400 truncate">
+                      AquaSense — FIGURE 1
+                    </span>
+                    <a
+                      href="/certificates/aquasense-figure-1.jpg"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[10px] font-heading font-bold uppercase tracking-wider text-brand-purple hover:text-white inline-flex items-center gap-1 shrink-0"
+                    >
+                      <span>Open</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </a>
+                  </div>
+                  <a
+                    href="/certificates/aquasense-figure-1.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block relative w-full aspect-[4/3] bg-white group overflow-hidden"
+                  >
+                    <Image
+                      src="/certificates/aquasense-figure-1.jpg"
+                      alt="AquaSense Patent Schematic Figure 1"
+                      fill
+                      className="object-contain p-2 group-hover:scale-[1.02] transition-transform duration-300"
+                      sizes="(max-width: 1024px) 100vw, 400px"
+                    />
+                  </a>
                 </div>
               </div>
             </div>

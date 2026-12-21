@@ -85,11 +85,10 @@ export const Projects: React.FC = () => {
       problem: "Over 63 million individuals in India (including 5 million children) suffer from deafness and muteness. While sign language exists, it is not widely understood, making day-to-day communication with the general public incredibly difficult.",
       features: [
         "Reads gestural movements through flexible flex sensors and an MPU6050 gyroscope/accelerometer to recognize complex hand movements.",
-        "Serves by an Arduino Uno R3 acting as the central processing brain to analyze sensor curves and fusion coordinates.",
-        "Directly translates recognized physical gesture sequences into clear, synthetic TTS speech outputs that are understandable to everyone.",
-        "Successfully designed and engineered across three progressive product life-cycle iterations (V1.0, V2.0, V3.0) for optimal accuracy."
+        "Translates recognized physical gesture sequences into clear, synthetic speech outputs via TTS and DFPlayer Mini audio playback.",
+        "Engineered across three progressive iterations: V1.0 (Arduino Uno R3 prototype), V2.0 (Arduino Uno R3 with improved recognition accuracy), and V3.0 (compact Arduino Nano with DFPlayer Mini and an increased number of flex sensors)."
       ],
-      tech: ["Arduino Uno R3", "Flex Sensors", "MPU6050 IMU", "Signal Fusion", "TTS Synthesizers", "C++"],
+      tech: ["Arduino Nano", "Arduino Uno R3", "DFPlayer Mini", "Flex Sensors", "MPU6050 IMU", "Signal Fusion", "C++"],
       achievement: "Showcased at National Technology Week 2023 in Delhi, backed by Atal Innovation Mission, NITI Aayog",
       impact: "Empowers deaf and mute individuals to communicate naturally and fluidly with everyone, bridging the physical language gap",
       confidentialityNote: "GitHub Unavailable (GOI Confidentiality)",

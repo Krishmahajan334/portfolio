@@ -41,9 +41,9 @@ export default function Home() {
       {/* 4. Main cinematic layout structure */}
       <main className="flex flex-col flex-grow w-full bg-[#050816] relative z-10">
         <Hero />
-        <About />
         <Skills />
         <Projects />
+        <About />
         <Journey />
         <GithubStats />
         <Contact />

@@ -13,10 +13,10 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
     { name: "Patents", href: "/patents" },
+    { name: "About", href: "#about" },
     { name: "Journey", href: "#journey" },
     { name: "Gallery", href: "/gallery" },
     { name: "GitHub", href: "#github-activity" },

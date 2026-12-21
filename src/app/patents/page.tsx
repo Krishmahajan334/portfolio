@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Award, ShieldCheck, FileText, ArrowUpRight, ArrowLeft, Clock, CheckCircle2, Layers } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -132,41 +133,33 @@ export default function PatentsPage() {
               <div className="lg:col-span-5">
                 <div className="rounded-xl overflow-hidden border border-brand-cyan/25 bg-[#03050e] shadow-xl">
                   <div className="px-3.5 py-2 border-b border-white/10 bg-white/5 flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-gray-400">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-gray-400 truncate">
                       CER-482393-001.pdf
                     </span>
                     <a
                       href="/certificates/CER-482393-001.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[10px] font-heading font-bold uppercase tracking-wider text-brand-cyan hover:text-white inline-flex items-center gap-1"
+                      className="text-[10px] font-heading font-bold uppercase tracking-wider text-brand-cyan hover:text-white inline-flex items-center gap-1 shrink-0"
                     >
-                      <span>Open</span>
+                      <span>Open PDF</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                   </div>
-                  <div className="relative hidden sm:block w-full h-80 lg:h-96 bg-black/40">
-                    <iframe
-                      src="/certificates/CER-482393-001.pdf#view=FitH&toolbar=0&navpanes=0"
-                      title="Design Patent Certificate 482393-001"
-                      className="w-full h-full border-0"
+                  <a
+                    href="/certificates/CER-482393-001.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block relative w-full aspect-[3/4] bg-[#0b0f1f] group overflow-hidden"
+                  >
+                    <Image
+                      src="/certificates/CER-482393-001-preview.png"
+                      alt="Design Patent Certificate 482393-001"
+                      fill
+                      className="object-contain p-2 group-hover:scale-[1.02] transition-transform duration-300"
+                      sizes="(max-width: 1024px) 100vw, 400px"
                     />
-                  </div>
-                  <div className="sm:hidden p-6 flex flex-col items-center text-center gap-3 bg-black/40">
-                    <FileText className="w-10 h-10 text-brand-cyan/80" />
-                    <p className="text-xs text-gray-300">
-                      Official Government of India Design Patent Certificate (Design No. 482393-001)
-                    </p>
-                    <a
-                      href="/certificates/CER-482393-001.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-cyan/15 border border-brand-cyan/40 text-brand-cyan text-xs font-heading font-bold uppercase tracking-wider"
-                    >
-                      <span>Tap to View Certificate PDF</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
+                  </a>
                 </div>
               </div>
             </div>

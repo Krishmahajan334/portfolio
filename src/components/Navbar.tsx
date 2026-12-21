@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Terminal, Cpu, Sparkles, Wrench, Layers, Award, GitBranch, Mail, Image as ImageIcon } from "lucide-react";
+import { Menu, X, Terminal, Cpu, Sparkles, Wrench, Layers, Award, GitBranch, Mail, Image as ImageIcon, ShieldCheck } from "lucide-react";
 
 export const Navbar: React.FC = () => {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -14,17 +16,26 @@ export const Navbar: React.FC = () => {
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
+    { name: "Patents", href: "/patents" },
     { name: "Journey", href: "#journey" },
     { name: "Gallery", href: "/gallery" },
     { name: "GitHub", href: "#github-activity" },
     { name: "Contact", href: "#contact-form" },
   ];
 
+  const resolveHref = (href: string) => {
+    if (href.startsWith("#") && pathname !== "/") {
+      return `/${href}`;
+    }
+    return href;
+  };
+
   const linkIcons: { [key: string]: React.ReactNode } = {
     Home: <Cpu className="w-4 h-4 text-brand-cyan" />,
     About: <Sparkles className="w-4 h-4 text-brand-cyan animate-pulse" />,
     Skills: <Wrench className="w-4 h-4 text-brand-cyan" />,
     Projects: <Layers className="w-4 h-4 text-brand-cyan" />,
+    Patents: <ShieldCheck className="w-4 h-4 text-brand-green" />,
     Journey: <Award className="w-4 h-4 text-brand-cyan" />,
     Gallery: <ImageIcon className="w-4 h-4 text-brand-cyan" />,
     GitHub: <GitBranch className="w-4 h-4 text-brand-cyan" />,
@@ -83,7 +94,7 @@ export const Navbar: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
           <a
-            href="#home"
+            href={resolveHref("#home")}
             className="flex items-center gap-2 group font-heading font-bold text-lg tracking-wider text-white"
           >
             <div className="p-1 rounded-lg bg-brand-cyan/5 border border-brand-cyan/15 group-hover:border-brand-cyan/60 group-hover:shadow-[0_0_12px_rgba(0,245,255,0.35)] transition-all">
@@ -107,11 +118,13 @@ export const Navbar: React.FC = () => {
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const linkId = link.href.substring(1);
-              const isActive = activeSection === linkId;
+              const isActive = link.href.startsWith("/")
+                ? pathname === link.href
+                : pathname === "/" && activeSection === linkId;
               return (
                 <a
                   key={link.name}
-                  href={link.href}
+                  href={resolveHref(link.href)}
                   className={`relative px-4 py-2 text-sm font-medium tracking-wide transition-colors ${
                     isActive ? "text-brand-cyan" : "text-gray-400 hover:text-white"
                   }`}
@@ -143,7 +156,7 @@ export const Navbar: React.FC = () => {
           {/* CTAs / Social Shortcut */}
           <div className="hidden md:flex items-center gap-4">
             <a
-              href="#contact-form"
+              href={resolveHref("#contact-form")}
               className="px-4 py-2 rounded-full text-xs font-semibold tracking-wider text-brand-cyan border border-brand-cyan/20 hover:border-brand-cyan hover:bg-brand-cyan/10 hover:shadow-[0_0_15px_rgba(0,245,255,0.2)] transition-all duration-300"
             >
               HIRE ME
@@ -191,11 +204,13 @@ export const Navbar: React.FC = () => {
               <div className="px-6 py-8 flex flex-col gap-4">
                 {navLinks.map((link) => {
                   const linkId = link.href.substring(1);
-                  const isActive = activeSection === linkId;
+                  const isActive = link.href.startsWith("/")
+                    ? pathname === link.href
+                    : pathname === "/" && activeSection === linkId;
                   return (
                     <a
                       key={link.name}
-                      href={link.href}
+                      href={resolveHref(link.href)}
                       onClick={() => setMobileMenuOpen(false)}
                       className={`py-3 text-base font-medium tracking-wide border-l-2 pl-4 transition-all flex items-center gap-3.5 ${
                         isActive
@@ -221,7 +236,7 @@ export const Navbar: React.FC = () => {
                   <span>Terminal Mode</span>
                 </button>
                 <a
-                  href="#contact-form"
+                  href={resolveHref("#contact-form")}
                   onClick={() => setMobileMenuOpen(false)}
                   className="mt-4 w-full py-3.5 rounded-xl text-center text-sm font-semibold tracking-wider bg-brand-cyan text-black hover:bg-brand-cyan/90 transition-all font-heading shadow-[0_4px_20px_rgba(0,245,255,0.25)]"
                 >

@@ -17,6 +17,7 @@ interface Project {
   demo?: string;
   certificateUrl?: string;
   certificateLabel?: string;
+  patentNote?: string;
   badge?: string;
   color: string;
   glowColor: string;
@@ -37,7 +38,7 @@ export const Projects: React.FC = () => {
       achievement: "Granted Indian Design Patent (Design No. 482393-001, Serial No. 258943, Class 10-05) for RFID-Controlled Shared Utility Controlling Device",
       impact: "Reduces unauthorized resource access and prevents wasteful electricity and water consumption",
       github: "https://github.com/Krishmahajan334/Tagtrix",
-      certificateUrl: "/certificates/CER-482393-001.pdf",
+      certificateUrl: "/patents#tagtrix-design-patent",
       certificateLabel: "Design Patent",
       badge: "Design Patent Granted",
       color: "hover:border-brand-cyan/30",
@@ -74,8 +75,11 @@ export const Projects: React.FC = () => {
       tech: ["ESP32 / ESP8266", "Embedded C++", "Flow Telemetry", "Servo-Valves", "Real-time Dashboards"],
       achievement: "Provides real-time multi-area water intelligence and automated smart suggestions based on consumption pattern analysis",
       impact: "Transforms traditional resource management into a data-driven, highly optimized, and sustainable self-balancing water system",
+      patentNote: "Design Patent Applied & Utility Patent Applied — Currently in working stage for prototype development",
       github: "https://github.com/Krishmahajan334/AquaSense",
-      badge: "System Release",
+      certificateUrl: "/patents#aquasense-patents",
+      certificateLabel: "Patent Status",
+      badge: "Patent Applied",
       color: "hover:border-brand-purple/30",
       glowColor: "rgba(127, 90, 240, 0.05)",
     },
@@ -256,6 +260,15 @@ export const Projects: React.FC = () => {
                         <p className="text-brand-green text-xs font-semibold leading-tight">{project.impact}</p>
                       </div>
                     </div>
+
+                    {project.patentNote && (
+                      <div className="mb-6 px-3.5 py-2.5 rounded-xl bg-brand-purple/10 border border-brand-purple/25 text-xs text-purple-200 flex items-start gap-2 leading-relaxed">
+                        <Award className="w-4 h-4 text-brand-purple shrink-0 mt-0.5" />
+                        <span>
+                          <strong className="text-white font-semibold">Patent Note:</strong> {project.patentNote}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Badges footer links */}
@@ -294,8 +307,6 @@ export const Projects: React.FC = () => {
                       {project.certificateUrl && (
                         <a
                           href={project.certificateUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
                           className="flex items-center gap-1.5 text-xs font-bold text-brand-green hover:text-white transition-colors uppercase tracking-wider font-heading group/cert"
                         >
                           <Award className="w-4 h-4 group-hover/cert:scale-110 transition-transform" />

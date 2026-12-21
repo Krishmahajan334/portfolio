@@ -29,6 +29,46 @@ interface Project {
 export const Projects: React.FC = () => {
   const projectsList: Project[] = [
     {
+      title: "Hand Gesture Vocalizer (HGV)",
+      category: "Intelligent Systems",
+      image: "/projects/hgv-showcase.jpg",
+      imageAlt: "Hand Gesture Vocalizer V1.0 to V3.0 showcase at NITI Aayog",
+      problem: "Over 63 million individuals in India (including 5 million children) suffer from deafness and muteness. While sign language exists, it is not widely understood, making day-to-day communication with the general public incredibly difficult.",
+      features: [
+        "Reads gestural movements through flexible flex sensors and an MPU6050 gyroscope/accelerometer to recognize complex hand movements.",
+        "Translates recognized physical gesture sequences into clear, synthetic speech outputs via TTS and DFPlayer Mini audio playback.",
+        "Engineered across three progressive iterations: V1.0 (Arduino Uno R3 prototype), V2.0 (Arduino Uno R3 with improved recognition accuracy), and V3.0 (compact Arduino Nano with DFPlayer Mini and an increased number of flex sensors)."
+      ],
+      tech: ["Arduino Nano", "Arduino Uno R3", "DFPlayer Mini", "Flex Sensors", "MPU6050 IMU", "Signal Fusion", "C++"],
+      achievement: "Showcased at National Technology Week 2023 in Delhi, backed by Atal Innovation Mission, NITI Aayog",
+      impact: "Empowers deaf and mute individuals to communicate naturally and fluidly with everyone, bridging the physical language gap",
+      confidentialityNote: "Source Code Unavailable (GOI Confidentiality NDA)",
+      badge: "National Tech Week Selection",
+      color: "hover:border-brand-cyan/30",
+      glowColor: "rgba(0, 245, 255, 0.05)",
+    },
+    {
+      title: "AquaSense: IoT Smart Water Diagnostics System",
+      category: "Intelligent Systems",
+      problem: "Water scarcity and inefficient usage in shared environments (hostels, apartments, institutions) lead to tank overflows, unexpected shortages, and excessive wastage due to a total lack of real-time monitoring and consumption awareness.",
+      features: [
+        "Deploys dedicated flow sensors to independently track and analyze real-time water consumption across multiple usage sections (kitchens, bathrooms, drinking points, utility lines).",
+        "Tracks time-series storage tank levels and input supply availability, ensuring that resource usage remains dynamically aligned with available capacity.",
+        "Employs an ESP32/ESP8266 microcontroller to collect, process, and stream multi-area water telemetry.",
+        "Integrates a servo-controlled valve mechanism with manual regulation and dynamic Auto Mode flow adjustment to prevent overflows."
+      ],
+      tech: ["ESP32 / ESP8266", "Embedded C++", "Flow Telemetry", "Servo-Valves", "Real-time Dashboards"],
+      achievement: "Provides real-time multi-area water intelligence and automated smart suggestions based on consumption pattern analysis",
+      impact: "Transforms traditional resource management into a data-driven, highly optimized, and sustainable self-balancing water system",
+      patentNote: "Design Patent Applied & Utility Patent Applied — Currently in working stage for prototype development",
+      github: "https://github.com/Krishmahajan334/AquaSense",
+      certificateUrl: "/patents#aquasense-patents",
+      certificateLabel: "Patent Status",
+      badge: "Patent Applied",
+      color: "hover:border-brand-purple/30",
+      glowColor: "rgba(127, 90, 240, 0.05)",
+    },
+    {
       title: "Tagtrix: Smart RFID Access Control",
       category: "Intelligent Systems",
       image: "/projects/tagtrix-schematic.png",
@@ -68,46 +108,6 @@ export const Projects: React.FC = () => {
       badge: "Client Work",
       color: "hover:border-brand-green/30",
       glowColor: "rgba(29, 205, 159, 0.05)",
-    },
-    {
-      title: "AquaSense: IoT Smart Water Diagnostics System",
-      category: "Intelligent Systems",
-      problem: "Water scarcity and inefficient usage in shared environments (hostels, apartments, institutions) lead to tank overflows, unexpected shortages, and excessive wastage due to a total lack of real-time monitoring and consumption awareness.",
-      features: [
-        "Deploys dedicated flow sensors to independently track and analyze real-time water consumption across multiple usage sections (kitchens, bathrooms, drinking points, utility lines).",
-        "Tracks time-series storage tank levels and input supply availability, ensuring that resource usage remains dynamically aligned with available capacity.",
-        "Employs an ESP32/ESP8266 microcontroller to collect, process, and stream multi-area water telemetry.",
-        "Integrates a servo-controlled valve mechanism with manual regulation and dynamic Auto Mode flow adjustment to prevent overflows."
-      ],
-      tech: ["ESP32 / ESP8266", "Embedded C++", "Flow Telemetry", "Servo-Valves", "Real-time Dashboards"],
-      achievement: "Provides real-time multi-area water intelligence and automated smart suggestions based on consumption pattern analysis",
-      impact: "Transforms traditional resource management into a data-driven, highly optimized, and sustainable self-balancing water system",
-      patentNote: "Design Patent Applied & Utility Patent Applied — Currently in working stage for prototype development",
-      github: "https://github.com/Krishmahajan334/AquaSense",
-      certificateUrl: "/patents#aquasense-patents",
-      certificateLabel: "Patent Status",
-      badge: "Patent Applied",
-      color: "hover:border-brand-purple/30",
-      glowColor: "rgba(127, 90, 240, 0.05)",
-    },
-    {
-      title: "Hand Gesture Vocalizer (HGV)",
-      category: "Intelligent Systems",
-      image: "/projects/hgv-showcase.jpg",
-      imageAlt: "Hand Gesture Vocalizer V1.0 to V3.0 showcase at NITI Aayog",
-      problem: "Over 63 million individuals in India (including 5 million children) suffer from deafness and muteness. While sign language exists, it is not widely understood, making day-to-day communication with the general public incredibly difficult.",
-      features: [
-        "Reads gestural movements through flexible flex sensors and an MPU6050 gyroscope/accelerometer to recognize complex hand movements.",
-        "Translates recognized physical gesture sequences into clear, synthetic speech outputs via TTS and DFPlayer Mini audio playback.",
-        "Engineered across three progressive iterations: V1.0 (Arduino Uno R3 prototype), V2.0 (Arduino Uno R3 with improved recognition accuracy), and V3.0 (compact Arduino Nano with DFPlayer Mini and an increased number of flex sensors)."
-      ],
-      tech: ["Arduino Nano", "Arduino Uno R3", "DFPlayer Mini", "Flex Sensors", "MPU6050 IMU", "Signal Fusion", "C++"],
-      achievement: "Showcased at National Technology Week 2023 in Delhi, backed by Atal Innovation Mission, NITI Aayog",
-      impact: "Empowers deaf and mute individuals to communicate naturally and fluidly with everyone, bridging the physical language gap",
-      confidentialityNote: "Source Code Unavailable (GOI Confidentiality NDA)",
-      badge: "National Tech Week Selection",
-      color: "hover:border-brand-cyan/30",
-      glowColor: "rgba(0, 245, 255, 0.05)",
     },
     {
       title: "Life Protector on Roads",

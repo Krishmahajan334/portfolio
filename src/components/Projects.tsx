@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Sparkles, ShieldCheck, ArrowUpRight, Award } from "lucide-react";
+import { Sparkles, ShieldCheck, ArrowUpRight, Award, Lock } from "lucide-react";
 import { TiltCard } from "./TiltCard";
 
 interface Project {
@@ -12,7 +12,8 @@ interface Project {
   tech: string[];
   achievement: string;
   impact: string;
-  github: string;
+  github?: string;
+  confidentialityNote?: string;
   demo?: string;
   certificateUrl?: string;
   certificateLabel?: string;
@@ -91,7 +92,7 @@ export const Projects: React.FC = () => {
       tech: ["Arduino Uno R3", "Flex Sensors", "MPU6050 IMU", "Signal Fusion", "TTS Synthesizers", "C++"],
       achievement: "Showcased at National Technology Week 2023 in Delhi, backed by Atal Innovation Mission, NITI Aayog",
       impact: "Empowers deaf and mute individuals to communicate naturally and fluidly with everyone, bridging the physical language gap",
-      github: "https://github.com/Krishmahajan334/Hand-Gesture-Vocalizer",
+      confidentialityNote: "GitHub Unavailable (GOI Confidentiality)",
       badge: "National Tech Week Selection",
       color: "hover:border-brand-cyan/30",
       glowColor: "rgba(0, 245, 255, 0.05)",
@@ -271,18 +272,25 @@ export const Projects: React.FC = () => {
 
                     {/* Links Source action */}
                     <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/5">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-wider font-heading group/link"
-                      >
-                        <svg className="w-4 h-4 group-hover/link:rotate-12 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                          <path d="M9 18c-4.51 2-5-2-7-2" />
-                        </svg>
-                        <span>Source Code</span>
-                      </a>
+                      {project.github ? (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-wider font-heading group/link"
+                        >
+                          <svg className="w-4 h-4 group-hover/link:rotate-12 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                            <path d="M9 18c-4.51 2-5-2-7-2" />
+                          </svg>
+                          <span>Source Code</span>
+                        </a>
+                      ) : project.confidentialityNote ? (
+                        <span className="flex items-center gap-2 text-xs font-bold text-amber-400/90 uppercase tracking-wider font-heading">
+                          <Lock className="w-3.5 h-3.5 shrink-0" />
+                          <span>{project.confidentialityNote}</span>
+                        </span>
+                      ) : null}
 
                       {project.certificateUrl && (
                         <a
@@ -296,15 +304,17 @@ export const Projects: React.FC = () => {
                         </a>
                       )}
                       
-                      <a
-                        href={project.demo || project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:text-white transition-colors uppercase tracking-wider font-heading ml-auto group/live"
-                      >
-                        <span>{project.demo ? "Live Site" : "Case Study"}</span>
-                        <ArrowUpRight className="w-4 h-4 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5 transition-transform" />
-                      </a>
+                      {(project.demo || project.github) && (
+                        <a
+                          href={project.demo || project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:text-white transition-colors uppercase tracking-wider font-heading ml-auto group/live"
+                        >
+                          <span>{project.demo ? "Live Site" : "Case Study"}</span>
+                          <ArrowUpRight className="w-4 h-4 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5 transition-transform" />
+                        </a>
+                      )}
                     </div>
                   </div>
 

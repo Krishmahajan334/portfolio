@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { StorySummary } from "@/components/StorySummary";
 import { About } from "@/components/About";
 import { Skills } from "@/components/Skills";
 import { Projects } from "@/components/Projects";
@@ -41,6 +42,7 @@ export default function Home() {
       {/* 4. Main cinematic layout structure */}
       <main className="flex flex-col flex-grow w-full bg-[#050816] relative z-10">
         <Hero />
+        <StorySummary showReadMore />
         <Skills />
         <Projects />
         <About />

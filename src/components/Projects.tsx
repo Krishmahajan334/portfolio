@@ -1,12 +1,15 @@
 "use client";
 
 import React from "react";
-import { Sparkles, ShieldCheck, ArrowUpRight, Award, Lock } from "lucide-react";
+import Image from "next/image";
+import { Sparkles, ShieldCheck, ArrowUpRight, Award, Lock, Cpu } from "lucide-react";
 import { TiltCard } from "./TiltCard";
 
 interface Project {
   title: string;
   category: "Software" | "Embedded" | "Intelligent Systems";
+  image?: string;
+  imageAlt?: string;
   problem: string;
   features: string[];
   tech: string[];
@@ -28,6 +31,8 @@ export const Projects: React.FC = () => {
     {
       title: "Tagtrix: Smart RFID Access Control",
       category: "Intelligent Systems",
+      image: "/projects/tagtrix-schematic.png",
+      imageAlt: "Tagtrix RFID Access Control Circuit Schematic",
       problem: "Shared institutional resources like electricity and water lack secure, authorized access control in classrooms, labs, and plants, leading to unauthorized use and resource wastage.",
       features: [
         "Allows resource activation only upon scanning registered RFID tags to guarantee authorized use.",
@@ -47,6 +52,8 @@ export const Projects: React.FC = () => {
     {
       title: "A1 Tax Consultant — Client Web Platform",
       category: "Software",
+      image: "/projects/a1-tax-consultant.png",
+      imageAlt: "A1 Tax Consultant Website Hero Banner",
       problem: "Local tax, GST, and licensing consultancies often lack a fast, mobile-first digital presence with structured service discovery and direct client lead generation.",
       features: [
         "Engineered a responsive multi-page web platform covering GST, ITR, FSSAI, Company Incorporation, and business licensing services.",
@@ -86,6 +93,8 @@ export const Projects: React.FC = () => {
     {
       title: "Hand Gesture Vocalizer (HGV)",
       category: "Intelligent Systems",
+      image: "/gallery/niti-aayog/IMG-20230519-WA0047.jpg",
+      imageAlt: "Live demonstration of the Hand Gesture Vocalizer sensor glove",
       problem: "Over 63 million individuals in India (including 5 million children) suffer from deafness and muteness. While sign language exists, it is not widely understood, making day-to-day communication with the general public incredibly difficult.",
       features: [
         "Reads gestural movements through flexible flex sensors and an MPU6050 gyroscope/accelerometer to recognize complex hand movements.",
@@ -191,23 +200,33 @@ export const Projects: React.FC = () => {
                   }}
                 />
               
-                {/* Image Placeholder Block (Left Blank for User Uploads) */}
-                <div className="relative w-full h-40 bg-[#02040a] border-b border-white/5 flex items-center justify-center overflow-hidden z-10">
-                  <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff02_1px,transparent_1px),linear-gradient(to_bottom,#ffffff02_1px,transparent_1px)] bg-[size:16px_16px]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#03050e] via-transparent to-transparent" />
-                  
-                  {/* Subtle placeholder tags */}
-                  <span className="text-[10px] font-heading font-extrabold tracking-widest text-gray-600 uppercase transition-colors group-hover:text-brand-cyan/40">
-                    [ CASE STUDY SPECIFICATION LAYER ]
-                  </span>
+                {/* Project Banner Image or Cybernetic Header */}
+                <div className="relative w-full h-44 bg-[#02040a] border-b border-white/5 flex items-center justify-center overflow-hidden z-10">
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt || project.title}
+                      fill
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-85 group-hover:opacity-100"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                    />
+                  ) : (
+                    <>
+                      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:16px_16px]" />
+                      <div className="relative z-10 flex flex-col items-center gap-2 text-brand-cyan/30 group-hover:text-brand-cyan/60 transition-colors">
+                        <Cpu className="w-8 h-8" />
+                      </div>
+                    </>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#03050e] via-[#03050e]/20 to-transparent pointer-events-none" />
 
                   {/* Absolute Badge elements */}
-                  <div className="absolute top-4 left-4 flex gap-2">
-                    <span className="px-2.5 py-1 rounded bg-black/60 border border-white/10 text-[9px] font-bold tracking-widest text-white uppercase font-heading">
+                  <div className="absolute top-4 left-4 right-4 flex flex-wrap gap-2 z-10">
+                    <span className="px-2.5 py-1 rounded bg-black/75 backdrop-blur-sm border border-white/10 text-[9px] font-bold tracking-widest text-white uppercase font-heading">
                       {project.category}
                     </span>
                     {project.badge && (
-                      <span className="px-2.5 py-1 rounded bg-brand-cyan/10 border border-brand-cyan/20 text-[9px] font-bold tracking-widest text-brand-cyan uppercase font-heading animate-pulse">
+                      <span className="px-2.5 py-1 rounded bg-black/75 backdrop-blur-sm border border-brand-cyan/30 text-[9px] font-bold tracking-widest text-brand-cyan uppercase font-heading">
                         {project.badge}
                       </span>
                     )}

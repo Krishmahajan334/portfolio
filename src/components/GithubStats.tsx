@@ -47,7 +47,7 @@ export const GithubStats: React.FC = () => {
   // Pinned Flagship Repositories Metadata
   const pinnedRepos: PinnedRepo[] = [
     {
-      name: "Tagtrix",
+      name: "Tagtrix — RFID-Controlled Shared Utility Controlling Device",
       description: "A smart RFID-based access control solution designed to secure institutional resources like electricity and water by linking identity verification with relay activation.",
       stars: 12,
       forks: 4,
@@ -73,7 +73,7 @@ export const GithubStats: React.FC = () => {
       forks: 2,
       language: "C++",
       langColor: "#f34b7d",
-      url: "https://github.com/Krishmahajan334/Hand-Gesture-Vocalizer",
+      url: "/gallery/niti-aayog",
       techStack: ["Arduino Uno R3", "Flex Sensors", "MPU6050 IMU", "Signal Fusion", "TTS Synthesizers"],
     },
     {
@@ -83,7 +83,7 @@ export const GithubStats: React.FC = () => {
       forks: 1,
       language: "C++",
       langColor: "#f34b7d",
-      url: "https://github.com/Krishmahajan334/Life-Protector-on-Roads",
+      url: "/#projects",
       techStack: ["Arduino Uno", "GSM SIM800C", "GPS 6MV2", "MPU6050 IMU", "Shock Sensors"],
     },
   ];

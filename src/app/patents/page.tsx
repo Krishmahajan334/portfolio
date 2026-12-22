@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 import { Award, ShieldCheck, FileText, ArrowUpRight, ArrowLeft, Clock, CheckCircle2, Layers } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { CustomCursor } from "@/components/CustomCursor";
 
 export default function PatentsPage() {
   return (
@@ -17,7 +16,6 @@ export default function PatentsPage() {
         <div className="cyber-torch-leak" />
       </div>
 
-      <CustomCursor />
       <Navbar />
 
       <main className="min-h-screen bg-[#050816] text-white pt-28 pb-24 px-6 relative z-10 overflow-hidden">

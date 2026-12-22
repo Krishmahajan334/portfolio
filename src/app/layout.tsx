@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Krish Mahajan | Tech Innovator & Junior Scientist",
     description: "Portfolio of Krish Mahajan (NCSC Winner, Jammu) - Full Stack Developer and IIoT Specialist.",
-    url: "https://krishmahajan.dev",
+    url: "https://www.krishmahajan.dev",
     siteName: "Krish Mahajan Portfolio",
     images: [
       {

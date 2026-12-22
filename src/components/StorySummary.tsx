@@ -15,17 +15,15 @@ export const StorySummary: React.FC<StorySummaryProps> = ({ showReadMore = false
 
   const triggerDownload = () => {
     setDownloading(true);
+    const link = document.createElement("a");
+    link.href = "/Krish_Mahajan_Resume_P.pdf";
+    link.setAttribute("download", "Krish_Mahajan_Resume_P.pdf");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
     setTimeout(() => {
-      const link = document.createElement("a");
-      link.href = "/Krish_Mahajan_Resume_P.pdf";
-      link.setAttribute("download", "Krish_Mahajan_Resume_P.pdf");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => {
-        setDownloading(false);
-      }, 1500);
-    }, 2000);
+      setDownloading(false);
+    }, 1500);
   };
 
   return (

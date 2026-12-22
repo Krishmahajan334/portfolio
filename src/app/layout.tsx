@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { InteractiveTerminal } from "@/components/InteractiveTerminal";
-import { AntiScrapeShield } from "@/components/AntiScrapeShield";
 import { CustomCursor } from "@/components/CustomCursor";
 
 export const metadata: Metadata = {
@@ -78,7 +77,6 @@ export default function RootLayout({
           {children}
         </main>
         <InteractiveTerminal />
-        <AntiScrapeShield />
         <CustomCursor />
       </body>
     </html>

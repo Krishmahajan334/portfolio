@@ -75,11 +75,6 @@ export const Contact: React.FC = () => {
       }
     }
 
-    const consecutiveNumbers = /[0-9]{4,}/;
-    if (consecutiveNumbers.test(cleanText)) {
-      errors.push("Message contains random number sequences");
-    }
-
     const meaningfulWords = words.filter((word) => word.length >= 3);
     if (meaningfulWords.length < 2) {
       errors.push("Message must contain meaningful words (3+ characters)");

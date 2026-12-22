@@ -243,31 +243,19 @@ export const Hero: React.FC = () => {
   const handleDownload = () => {
     if (downloadState !== "idle") return;
 
-    setDownloadState("scanning");
-    setScanMessage("INITIALIZING HANDSHAKE...");
+    setDownloadState("decrypted");
+    setScanMessage("RESUME DOWNLOADED!");
+
+    const link = document.createElement("a");
+    link.href = "/Krish_Mahajan_Resume_P.pdf";
+    link.setAttribute("download", "Krish_Mahajan_Resume_P.pdf");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 
     setTimeout(() => {
-      setScanMessage("RETRIEVING ENCRYPTED PDF...");
-    }, 850);
-
-    setTimeout(() => {
-      setScanMessage("DECRYPTING PAYLOAD...");
-    }, 1700);
-
-    setTimeout(() => {
-      setDownloadState("decrypted");
-      setScanMessage("DECRYPTION SUCCESSFUL!");
-      
-      const link = document.createElement("a");
-      link.href = "/Krish_Mahajan_Resume_P.pdf";
-      link.setAttribute("download", "Krish_Mahajan_Resume_P.pdf");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => {
-        setDownloadState("idle");
-      }, 1500);
-    }, 2500);
+      setDownloadState("idle");
+    }, 1500);
   };
 
   const socials = [

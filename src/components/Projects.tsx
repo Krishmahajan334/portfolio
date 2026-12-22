@@ -71,7 +71,7 @@ export const Projects: React.FC = () => {
       glowColor: "rgba(127, 90, 240, 0.05)",
     },
     {
-      title: "Tagtrix: Smart RFID Access Control",
+      title: "Tagtrix — RFID-Controlled Shared Utility Controlling Device",
       category: "Intelligent Systems",
       image: "/projects/tagtrix-schematic.png",
       imageAlt: "Tagtrix RFID Access Control Circuit Schematic",

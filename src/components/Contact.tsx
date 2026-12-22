@@ -339,7 +339,7 @@ export const Contact: React.FC = () => {
                       required
                       value={formData.firstName}
                       onChange={handleInputChange}
-                      placeholder="Krish"
+                      placeholder="Your First Name"
                       className="px-4 py-3 rounded-xl bg-[#050816]/70 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple/80 focus:shadow-[0_0_12px_rgba(127,90,240,0.2)] transition-all text-sm font-sans"
                     />
                   </div>
@@ -355,7 +355,7 @@ export const Contact: React.FC = () => {
                       required
                       value={formData.lastName}
                       onChange={handleInputChange}
-                      placeholder="Mahajan"
+                      placeholder=" Your Last Name"
                       className="px-4 py-3 rounded-xl bg-[#050816]/70 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-brand-purple/80 focus:shadow-[0_0_12px_rgba(127,90,240,0.2)] transition-all text-sm font-sans"
                     />
                   </div>

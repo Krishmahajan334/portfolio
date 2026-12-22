@@ -48,12 +48,20 @@ export const Journey: React.FC = () => {
       align: "right",
     },
     {
+      title: "National Junior Scientist Award",
+      subtitle: "Ministry of Science & Technology • National Technology Week",
+      duration: "May 2023",
+      description: "Awarded as a National Junior Scientist and invited to showcase the Hand Gesture Vocalizer (HGV) at National Technology Week 2023 in New Delhi, recognized by national leaders and delegates.",
+      icon: <Award className="w-5 h-5" />,
+      align: "left",
+    },
+    {
       title: "High School (PCM — Physics, Chemistry, Math)",
       subtitle: "Batote, Jammu & Kashmir",
       duration: "Completed 2020",
-      description: "Fostered a deep native passion for logic, math, and software engineering. Developed early interest in building command-line games and static websites.",
+      description: "Fostered a deep native passion for logic, math, and software engineering while developing early CLI games and websites. During school, awarded as a Child Scientist by GUJCOST, NCSC, and NCSTC.",
       icon: <Calendar className="w-5 h-5" />,
-      align: "left",
+      align: "right",
     },
   ];
 
